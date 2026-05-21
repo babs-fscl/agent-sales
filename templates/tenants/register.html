@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - DataPilot{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto mt-16">
+    <div class="glass-card p-8 shadow-2xl relative overflow-hidden">
+        <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-primary/20 rounded-full blur-2xl"></div>
+        <div class="absolute bottom-0 left-0 -mb-4 -ml-4 w-24 h-24 bg-secondary/20 rounded-full blur-2xl"></div>
+
+        <div class="flex justify-center mb-6">
+            {% load static %}
+            <img src="{% static 'img/datapilot_logo.png' %}" alt="DataPilot Logo" class="h-12">
+        </div>
+
+        <h2 class="text-3xl font-bold text-center mb-6 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">Join DataPilot</h2>
+        
+        <form method="post" class="space-y-4 relative z-10">
+            {% csrf_token %}
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-1">Organization Name</label>
+                <input type="text" name="tenant_name" class="mt-1 block w-full bg-dark/50 border border-gray-600 rounded-lg shadow-sm py-2 px-4 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent sm:text-sm text-white transition-all" placeholder="Acme Corp" required>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-1">Username</label>
+                <input type="text" name="username" class="mt-1 block w-full bg-dark/50 border border-gray-600 rounded-lg shadow-sm py-2 px-4 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent sm:text-sm text-white transition-all" placeholder="johndoe" required>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-1">Email address</label>
+                <input type="email" name="email" class="mt-1 block w-full bg-dark/50 border border-gray-600 rounded-lg shadow-sm py-2 px-4 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent sm:text-sm text-white transition-all" placeholder="john@example.com" required>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-1">Password</label>
+                <input type="password" name="password" class="mt-1 block w-full bg-dark/50 border border-gray-600 rounded-lg shadow-sm py-2 px-4 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent sm:text-sm text-white transition-all" placeholder="••••••••" required>
+            </div>
+            
+            <input type="hidden" name="plan" value="{{ request.GET.plan|default:'free' }}">
+            
+            <div class="pt-4">
+                <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-lg text-sm font-bold text-white btn-primary hover:shadow-primary/30 transition-all focus:outline-none">
+                    Create your Account
+                </button>
+            </div>
+        </form>
+        <div class="mt-8 text-center text-sm text-gray-400 relative z-10">
+            Already have an account? <a href="{% url 'login' %}" class="font-bold text-primary hover:text-blue-400 transition-colors">Sign in</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

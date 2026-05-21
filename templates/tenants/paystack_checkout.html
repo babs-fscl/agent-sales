@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout - DataPilot{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto mt-16 text-center">
+    <div class="glass-card p-8">
+        <h2 class="text-3xl font-bold mb-4">Complete Subscription</h2>
+        <p class="text-gray-400 mb-8">Plan: <span class="text-white font-semibold capitalize">{{ user.tenant.subscription_plan }}</span></p>
+        
+        <div class="bg-dark/50 border border-gray-600 rounded-lg p-6 mb-8 text-left">
+            <h3 class="font-semibold text-lg text-emerald-400 mb-2">Paystack Integration (Demo)</h3>
+            <p class="text-sm text-gray-400 mb-4">In a real environment, the Paystack inline popup would appear here. Click below to simulate a successful payment.</p>
+        </div>
+        
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white btn-primary focus:outline-none">
+                Pay Securely with Paystack
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
